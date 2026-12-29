@@ -83,8 +83,8 @@ router.post('/',
 
           // Create appointment
           const insertSql = `INSERT INTO appointments 
-                            (patient_id, doctor_id, appointment_date, status, notes) 
-                            VALUES (?, ?, ?, 'scheduled', ?)`;
+                            (patient_id, doctor_id, appointment_date, type, status, notes) 
+                            VALUES (?, ?, ?, 'consultation', 'scheduled', ?)`;
           
           db.run(insertSql, [req.user.id, doctor_id, appointment_date, notes], function(err) {
             if (err) {
